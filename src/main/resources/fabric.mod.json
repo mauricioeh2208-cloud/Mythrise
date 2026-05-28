@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "mythrise",
+	"version": "${version}",
+	"name": "MYTHRISE",
+	"description": "Mythrise Mod",
+	"authors": [
+		"TurtleManDev"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/mythrise/textures/item/gallety_spawn_egg.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"org.turtlemandev.mythrise.Mythrise"
+		],
+		"client": [
+			"org.turtlemandev.mythrise.MythriseClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"geckolib": "*"
+	}
+}

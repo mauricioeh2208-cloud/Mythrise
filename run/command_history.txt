@@ -1,0 +1,18 @@
+/give Player259 mythrise:galleti_spawn_egg 1
+/gamemode survival
+/give Player259 mythrise:galleti_spawn_egg 1
+/give Player915 mythrise:galleti_spawn_egg 1
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/give Player743 mythrise:galleti_spawn_egg 1
+/give Player413 mythrise:galleti_spawn_egg 1
+/give Player413 mythrise:galleti_cria_spawn_egg 1
+/give Player413 mythrise:galleti_spawn_egg 1
+/gamemode creative
+/time set day
+/give Player476 mythrise:karka_domestic_spawn_egg 1
+/gamemode survival
+/gamemode creative
+/time set day

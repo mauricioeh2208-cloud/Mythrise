@@ -1,0 +1,26 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = "Fabric"
+			url = "https://maven.fabricmc.net/"
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+dependencyResolutionManagement {
+	repositories {
+		maven {
+			name = "Fabric"
+			url = "https://maven.fabricmc.net/"
+		}
+		maven {
+			name = "GeckoLib"
+			url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+		}
+		mavenCentral()
+	}
+}
+
+rootProject.name = "MYTHRISE"

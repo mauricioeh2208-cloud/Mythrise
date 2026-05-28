@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "mythrise:item/galleti_bebe_spawn_egg"
+	}
+}
