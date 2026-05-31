@@ -1,0 +1,37 @@
+{
+	"entity.karkabebe.idle": {
+		"sounds": [
+			"mythrise:karkabebe_idle1",
+			"mythrise:karkabebe_idle2",
+			"mythrise:karkabebe_idle3",
+			"mythrise:karkabebe_idle4"
+		]
+	},
+	"entity.karkabebe.hurt": {
+		"sounds": [
+			"mythrise:karkabebe_hurt1",
+			"mythrise:karkabebe_hurt2",
+			"mythrise:karkabebe_hurt3"
+		]
+	},
+	"entity.karkabebe.death": {
+		"sounds": [
+			"mythrise:karkabebe_death"
+		]
+	},
+	"entity.karkabebe.eat": {
+		"sounds": [
+			"mythrise:karkabebecomiendo"
+		]
+	},
+	"entity.karka.eat": {
+		"sounds": [
+			"mythrise:karkasindomesticar_comiendo"
+		]
+	},
+	"entity.karkas_egg.crack": {
+		"sounds": [
+			"mythrise:crack_karka_egg"
+		]
+	}
+}

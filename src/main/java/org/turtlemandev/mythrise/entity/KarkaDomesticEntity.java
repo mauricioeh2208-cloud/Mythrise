@@ -6,6 +6,8 @@ import net.minecraft.entity.JumpingMount;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
@@ -145,6 +147,7 @@ public class KarkaDomesticEntity extends PathAwareEntity implements GeoEntity, J
 	@Override
 	public void tick() {
 		super.tick();
+		this.setAir(this.getMaxAir());
 
 		if (!this.hasPassengers()) {
 			this.setRunning(false);
@@ -158,6 +161,15 @@ public class KarkaDomesticEntity extends PathAwareEntity implements GeoEntity, J
 		if (!this.hasPassengers()) {
 			this.floatInWater();
 		}
+	}
+
+	@Override
+	public boolean damage(DamageSource source, float amount) {
+		if (source.isOf(DamageTypes.DROWN)) {
+			return false;
+		}
+
+		return super.damage(source, amount);
 	}
 
 	@Override

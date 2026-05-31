@@ -9,6 +9,7 @@ import org.turtlemandev.mythrise.entity.KarkaDomesticEntity;
 import org.turtlemandev.mythrise.entity.KarkaEntity;
 import org.turtlemandev.mythrise.entity.KarkasEggEntity;
 import org.turtlemandev.mythrise.entity.MythriseEntities;
+import org.turtlemandev.mythrise.sound.MythriseSounds;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -19,6 +20,7 @@ public class Mythrise implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		MythriseSounds.register();
 		MythriseEntities.register();
 		FabricDefaultAttributeRegistry.register(MythriseEntities.GALLETY, GalletyEntity.createGalletyAttributes());
 		FabricDefaultAttributeRegistry.register(MythriseEntities.GALLETY_CRIA, GalletyCriaEntity.createGalletyCriaAttributes());

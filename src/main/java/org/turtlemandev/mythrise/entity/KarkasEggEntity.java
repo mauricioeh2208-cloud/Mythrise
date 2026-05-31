@@ -1,5 +1,7 @@
 package org.turtlemandev.mythrise.entity;
 
+import org.turtlemandev.mythrise.sound.MythriseSounds;
+
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -49,12 +51,14 @@ public class KarkasEggEntity extends PathAwareEntity implements GeoEntity {
 
 		if (!this.crackStarted && this.hatchTicks >= CRACK_START_TICKS) {
 			this.crackStarted = true;
+			this.playSound(MythriseSounds.KARKAS_EGG_CRACK, 1.0F, 1.0F);
 			this.triggerAnim("movement", "crack");
 		}
 
 		if (this.hatchTicks >= HATCH_TIME_TICKS && this.getWorld() instanceof ServerWorld serverWorld) {
 			KarkaBebeEntity baby = MythriseEntities.KARKA_BEBE.create(serverWorld);
 			if (baby != null) {
+				baby.randomizeVariant();
 				baby.refreshPositionAndAngles(this.getX(), this.getY(), this.getZ(), this.getYaw(), this.getPitch());
 				serverWorld.spawnEntity(baby);
 			}

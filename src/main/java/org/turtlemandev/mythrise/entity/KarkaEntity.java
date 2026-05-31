@@ -1,5 +1,7 @@
 package org.turtlemandev.mythrise.entity;
 
+import org.turtlemandev.mythrise.sound.MythriseSounds;
+
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
@@ -7,6 +9,8 @@ import net.minecraft.entity.ai.goal.LookAtEntityGoal;
 import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
@@ -16,6 +20,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
@@ -96,6 +102,11 @@ public class KarkaEntity extends PathAwareEntity implements GeoEntity {
 			stack.decrement(1);
 		}
 
+		this.playSound(MythriseSounds.KARKA_EAT, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
+		if (this.getWorld() instanceof ServerWorld serverWorld) {
+			serverWorld.spawnParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getBodyY(0.65D), this.getZ(), 10, 0.45D, 0.35D, 0.45D, 0.02D);
+		}
+
 		int feedings = this.dataTracker.get(FEEDINGS) + 1;
 		this.dataTracker.set(FEEDINGS, feedings);
 
@@ -126,6 +137,22 @@ public class KarkaEntity extends PathAwareEntity implements GeoEntity {
 	}
 
 	@Override
+	public void tick() {
+		super.tick();
+		this.setAir(this.getMaxAir());
+		this.floatInWater();
+	}
+
+	@Override
+	public boolean damage(DamageSource source, float amount) {
+		if (source.isOf(DamageTypes.DROWN)) {
+			return false;
+		}
+
+		return super.damage(source, amount);
+	}
+
+	@Override
 	public void writeCustomDataToNbt(NbtCompound nbt) {
 		super.writeCustomDataToNbt(nbt);
 		nbt.putInt("Feedings", this.dataTracker.get(FEEDINGS));
@@ -142,6 +169,29 @@ public class KarkaEntity extends PathAwareEntity implements GeoEntity {
 	public boolean isMovingHorizontally() {
 		Vec3d velocity = this.getVelocity();
 		return velocity.x * velocity.x + velocity.z * velocity.z > 0.0008;
+	}
+
+	private void floatInWater() {
+		if (!this.isAlive() || !this.isTouchingWater()) {
+			return;
+		}
+
+		double waterHeight = this.getFluidHeight(FluidTags.WATER);
+		if (waterHeight <= 0.0D) {
+			return;
+		}
+
+		Vec3d velocity = this.getVelocity();
+		double y = velocity.y;
+
+		if (waterHeight > 0.9D && y < 0.02D) {
+			y = Math.min(y + 0.018D, 0.02D);
+		} else if (waterHeight <= 0.9D && y > 0.0D) {
+			y *= 0.55D;
+		}
+
+		this.setVelocity(velocity.x, Math.max(y, -0.015D), velocity.z);
+		this.fallDistance = 0.0F;
 	}
 
 	@Override

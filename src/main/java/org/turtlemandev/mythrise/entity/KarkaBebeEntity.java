@@ -1,5 +1,8 @@
 package org.turtlemandev.mythrise.entity;
 
+import org.turtlemandev.mythrise.sound.MythriseSounds;
+
+import net.minecraft.entity.EntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
@@ -14,15 +17,19 @@ import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.mob.PathAwareEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
+import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -35,7 +42,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class KarkaBebeEntity extends HostileEntity implements GeoEntity {
 	private static final TrackedData<Integer> FEEDINGS = DataTracker.registerData(KarkaBebeEntity.class, TrackedDataHandlerRegistry.INTEGER);
+	private static final TrackedData<Integer> VARIANT = DataTracker.registerData(KarkaBebeEntity.class, TrackedDataHandlerRegistry.INTEGER);
 	private static final int FEEDINGS_TO_GROW = 8;
+	private static final int VARIANT_COUNT = 2;
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 	private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
 	private static final RawAnimation ATTACK_1 = RawAnimation.begin().thenPlay("rasgu\u00c3\u00b1o1");
@@ -63,6 +72,14 @@ public class KarkaBebeEntity extends HostileEntity implements GeoEntity {
 	protected void initDataTracker(DataTracker.Builder builder) {
 		super.initDataTracker(builder);
 		builder.add(FEEDINGS, 0);
+		builder.add(VARIANT, 0);
+	}
+
+	@Override
+	public EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty, SpawnReason spawnReason, EntityData entityData) {
+		EntityData data = super.initialize(world, difficulty, spawnReason, entityData);
+		this.setVariant(this.random.nextInt(VARIANT_COUNT));
+		return data;
 	}
 
 	@Override
@@ -93,6 +110,11 @@ public class KarkaBebeEntity extends HostileEntity implements GeoEntity {
 			stack.decrement(1);
 		}
 
+		this.playSound(MythriseSounds.KARKABEBE_EAT, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
+		if (this.getWorld() instanceof ServerWorld serverWorld) {
+			serverWorld.spawnParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getBodyY(0.65D), this.getZ(), 8, 0.35D, 0.25D, 0.35D, 0.02D);
+		}
+
 		int feedings = this.dataTracker.get(FEEDINGS) + 1;
 		this.dataTracker.set(FEEDINGS, feedings);
 
@@ -112,6 +134,7 @@ public class KarkaBebeEntity extends HostileEntity implements GeoEntity {
 	public void writeCustomDataToNbt(NbtCompound nbt) {
 		super.writeCustomDataToNbt(nbt);
 		nbt.putInt("Feedings", this.dataTracker.get(FEEDINGS));
+		nbt.putInt("Variant", this.getVariant());
 	}
 
 	@Override
@@ -120,6 +143,36 @@ public class KarkaBebeEntity extends HostileEntity implements GeoEntity {
 		if (nbt.contains("Feedings")) {
 			this.dataTracker.set(FEEDINGS, nbt.getInt("Feedings"));
 		}
+		if (nbt.contains("Variant")) {
+			this.setVariant(nbt.getInt("Variant"));
+		}
+	}
+
+	public int getVariant() {
+		return this.dataTracker.get(VARIANT);
+	}
+
+	private void setVariant(int variant) {
+		this.dataTracker.set(VARIANT, Math.floorMod(variant, VARIANT_COUNT));
+	}
+
+	void randomizeVariant() {
+		this.setVariant(this.random.nextInt(VARIANT_COUNT));
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return MythriseSounds.KARKABEBE_IDLE;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return MythriseSounds.KARKABEBE_HURT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return MythriseSounds.KARKABEBE_DEATH;
 	}
 
 	public boolean isMovingHorizontally() {

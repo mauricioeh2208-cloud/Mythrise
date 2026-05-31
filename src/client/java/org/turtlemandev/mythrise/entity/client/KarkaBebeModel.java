@@ -14,6 +14,10 @@ public class KarkaBebeModel extends GeoModel<KarkaBebeEntity> {
 
 	@Override
 	public Identifier getTextureResource(KarkaBebeEntity animatable) {
+		if (animatable.getVariant() == 1) {
+			return MythriseEntities.id("textures/entity/karka/karkabebevariante2.png");
+		}
+
 		return MythriseEntities.id("textures/entity/karka/karkabebe.png");
 	}
 

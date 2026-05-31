@@ -96,6 +96,12 @@ public final class MythriseEntities {
 		new SpawnEggItem(KARKA_DOMESTIC, 0xffffff, 0xffffff, new Item.Settings())
 	);
 
+	public static final Item KARKA_SPAWN_EGG = Registry.register(
+		Registries.ITEM,
+		id("karka_spawn_egg"),
+		new SpawnEggItem(KARKA, 0x3f3227, 0xd2ba78, new Item.Settings())
+	);
+
 	public static final Item KARKAS_EGG_ITEM = Registry.register(
 		Registries.ITEM,
 		id("karkas_egg"),
@@ -109,6 +115,7 @@ public final class MythriseEntities {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> entries.add(GALLETY_SPAWN_EGG));
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> entries.add(GALLETY_CRIA_SPAWN_EGG));
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> entries.add(KARKA_DOMESTIC_SPAWN_EGG));
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> entries.add(KARKA_SPAWN_EGG));
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> entries.add(KARKAS_EGG_ITEM));
 		BiomeModifications.addSpawn(BiomeSelectors.all(), SpawnGroup.CREATURE, GALLETY, 10, 4, 4);
 		BiomeModifications.addSpawn(BiomeSelectors.all(), SpawnGroup.CREATURE, GALLETY_CRIA, 10, 4, 4);
